@@ -72,6 +72,23 @@ h2 {
   -webkit-text-fill-color: transparent;
 }
 
+/* Sticky Footer + Full Width Fix */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#root > div,
+#root > main {
+  width: 100%;
+}
+
+footer {
+  margin-top: auto;
+  width: 100%;
+}
+
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
@@ -95,3 +112,4 @@ h2 {
 ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
 }
+

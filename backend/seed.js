@@ -82,7 +82,8 @@ const products = [
 
 const demoUsers = [
   { name: "Demo Customer", email: "demo.customer@shopnest.test" },
-  { name: "Maya Patel", email: "maya.patel@shopnest.test" }
+  { name: "Maya Patel", email: "maya.patel@shopnest.test" },
+  { name: "Javaria Khalid", email: "javariakhalid27@gmail.com" }
 ];
 
 const demoOrders = [
@@ -140,7 +141,6 @@ const seedDatabase = async () => {
 
   await connectDB();
 
-  // Purane non-watch products (Laptop, Headphones waghera) ko clean karne ke liye:
   await Product.deleteMany({ name: { $nin: products.map((p) => p.name) } });
 
   const productResult = await Product.bulkWrite(
@@ -153,14 +153,18 @@ const seedDatabase = async () => {
     }))
   );
 
-  const demoPasswordHash = await bcrypt.hash("ShopNestDemo123!", 10);
+  const demoPasswordHash = await bcrypt.hash("pass123", 10);
   const userResults = await Promise.all(
     demoUsers.map((user) =>
       User.updateOne(
         { email: user.email },
         {
-          $set: { name: user.name, role: "user", verified: true },
-          $setOnInsert: { password: demoPasswordHash }
+          $set: {
+            name: user.name,
+            role: user.email === "javariakhalid27@gmail.com" ? "admin" : "user",
+            verified: true,
+            password: demoPasswordHash
+          }
         },
         { upsert: true }
       )
@@ -223,7 +227,7 @@ const seedDatabase = async () => {
   );
   console.log(`Users: ${usersAdded} added, ${demoUsers.length - usersAdded} already existed.`);
   console.log(`Orders: ${ordersAdded} added, ${ordersUnchanged} already existed.`);
-  console.log("Demo login: demo.customer@shopnest.test / ShopNestDemo123!");
+  console.log("Admin login: javariakhalid27@gmail.com / pass123");
 };
 
 seedDatabase()
