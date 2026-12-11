@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://shopnest-backend-143sgrsux-javaria2.vercel.app/api/$1"
+      "destination": "https://shopnest-backend-sigma.vercel.app/api/$1"
     }
   ]
 }

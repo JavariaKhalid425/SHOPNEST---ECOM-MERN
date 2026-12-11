@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import "../styles/home.css";
 
-const API_URL = "https://shopnest-backend-143sgrsux-javaria2.vercel.app";
+const API_URL = "https://shopnest-backend-sigma.vercel.app";
 
 const Home = () => {
   const [products, setProducts] = useState([]);
