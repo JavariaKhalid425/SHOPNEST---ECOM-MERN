@@ -3,18 +3,25 @@ import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import "../styles/home.css";
 
+const API_URL = "https://shopnest-backend-143sgrsux-javaria2.vercel.app";
+
 const Home = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchProducts = async () => {
-      try { 
-        const res = await fetch('/api/products');
+      try {
+        const res = await fetch(`${API_URL}/api/products`);
         const data = await res.json();
-        setProducts(data.slice(0, 4));
+        if (res.ok && Array.isArray(data)) {
+          setProducts(data.slice(0, 4));
+        } else {
+          setProducts([]);
+        }
       } catch (err) {
         console.error(err);
+        setProducts([]);
       } finally {
         setLoading(false);
       }
