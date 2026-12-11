@@ -10,7 +10,13 @@ const Checkout = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const [address, setAddress] = useState({ fullName: '', street: '', city: '', postalCode: '', country: '' });
+  const [address, setAddress] = useState({
+    fullName: '',
+    street: '',
+    city: '',
+    postalCode: '',
+    country: '',
+  });
   const [loading, setLoading] = useState(false);
 
   const totalPrice = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -24,8 +30,16 @@ const Checkout = () => {
 
     const res = await fetch('/api/orders', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${user.token}` },
-      body: JSON.stringify({ items: formattedItems, totalAmount: totalPrice, address, paymentId }),
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${user.token}`,
+      },
+      body: JSON.stringify({
+        items: formattedItems,
+        totalAmount: totalPrice,
+        address,
+        paymentId,
+      }),
     });
     const data = await res.json();
 
@@ -61,7 +75,11 @@ const Checkout = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!user) return alert('Please login first'), navigate('/login');
+    if (!user) {
+      alert('Please login first');
+      navigate('/login');
+      return;
+    }
     handlePayment();
   };
 
@@ -74,7 +92,16 @@ const Checkout = () => {
   ];
 
   return (
-    <div style={{ maxWidth: '550px', margin: '40px auto', background: '#18181b', padding: '35px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.08)' }}>
+    <div
+      style={{
+        maxWidth: '550px',
+        margin: '40px auto',
+        background: '#18181b',
+        padding: '35px',
+        borderRadius: '14px',
+        border: '1px solid rgba(255,255,255,0.08)',
+      }}
+    >
       <h2 style={{ color: '#f97316', marginBottom: '20px' }}>Checkout</h2>
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <h3 style={{ fontSize: '1.1rem', color: '#a1a1aa' }}>Shipping Address</h3>
@@ -86,12 +113,26 @@ const Checkout = () => {
             required
             value={address[f.name]}
             onChange={(e) => setAddress({ ...address, [f.name]: e.target.value })}
-            style={{ padding: '12px', background: '#09090b', border: '1px solid #27272a', borderRadius: '8px', color: '#fff', outline: 'none' }}
+            style={{
+              padding: '12px',
+              background: '#09090b',
+              border: '1px solid #27272a',
+              borderRadius: '8px',
+              color: '#fff',
+              outline: 'none',
+            }}
           />
         ))}
         <div style={{ marginTop: '15px', paddingTop: '15px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <h4 style={{ fontSize: '1.3rem', marginBottom: '15px' }}>Total to Pay: <span style={{ color: '#f97316' }}>${totalPrice.toFixed(2)}</span></h4>
-          <button type="submit" disabled={loading} className="btn" style={{ width: '100%', padding: '14px', fontSize: '1.05rem' }}>
+          <h4 style={{ fontSize: '1.3rem', marginBottom: '15px' }}>
+            Total to Pay: <span style={{ color: '#f97316' }}>${totalPrice.toFixed(2)}</span>
+          </h4>
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn"
+            style={{ width: '100%', padding: '14px', fontSize: '1.05rem' }}
+          >
             {loading ? 'Processing Stripe Payment...' : 'Pay with Stripe'}
           </button>
         </div>
