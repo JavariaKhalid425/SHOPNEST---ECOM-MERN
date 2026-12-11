@@ -48,8 +48,12 @@ if (process.env.NODE_ENV === 'production') {
     res.send('ShopNest API is running in Development mode...');
   });
 }
+const PORT = process.env.PORT || 5000;
 
-const PORT=process.env.PORT || 5000;
-app.listen(PORT,()=>{
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
-})
+  });
+}
+
+export default app;
